@@ -222,6 +222,10 @@ jobs:
           {
             echo openrouter/free
             grep -E '^stealth/[A-Za-z0-9._-]+$' "$RUNNER_TEMP/listed.txt" | head -n 2 || true
+            # 2026-11-29: the free router gave no verdict on any full-size review (reasoning used the
+            # output budget); nemotron-3-ultra gave valid verdicts. It has no no-train endpoint, so only
+            # its copy without the privacy option answers.
+            echo nvidia/nemotron-3-ultra-550b-a55b:free
           } > "$RUNNER_TEMP/configured.txt"
           if [ "$listed" -eq 1 ]; then
             grep -Fxf "$RUNNER_TEMP/listed.txt" "$RUNNER_TEMP/configured.txt" > "$RUNNER_TEMP/models.txt" || true
