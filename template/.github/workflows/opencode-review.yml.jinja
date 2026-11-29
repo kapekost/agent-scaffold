@@ -222,7 +222,6 @@ jobs:
           {
             echo openrouter/free
             grep -E '^stealth/[A-Za-z0-9._-]+$' "$RUNNER_TEMP/listed.txt" | head -n 2 || true
-            printf '%s\n' cohere/north-mini-code:free apodex/apodex-1.1-mini:free
           } > "$RUNNER_TEMP/configured.txt"
           if [ "$listed" -eq 1 ]; then
             grep -Fxf "$RUNNER_TEMP/listed.txt" "$RUNNER_TEMP/configured.txt" > "$RUNNER_TEMP/models.txt" || true
